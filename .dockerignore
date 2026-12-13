@@ -1,0 +1,14 @@
+# Nada de esto debe acabar dentro de una imagen
+secrets/
+certs/
+.env
+.git/
+frontend/
+nginx/
+db/
+pruebas/
+tests/
+docs/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/

@@ -1,0 +1,19 @@
+# Secretos y certificados: nunca se suben al repositorio
+secrets/
+certs/
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
