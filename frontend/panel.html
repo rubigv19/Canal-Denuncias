@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Panel de gestión · Canal de denuncias</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand">Panel de gestión</span>
+      <div class="d-flex align-items-center gap-2">
+        <span id="usuario" class="text-light small d-none d-sm-inline"></span>
+        <button id="salir" class="btn btn-outline-light btn-sm" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid py-3">
+    <div id="avisoGeneral"></div>
+    <div class="row g-3">
+      <div class="col-md-5 col-lg-4">
+        <div class="tarjeta">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h1 class="h5 mb-0">Denuncias</h1>
+            <select id="filtro" class="form-select form-select-sm w-auto" aria-label="Filtrar por estado">
+              <option value="">Todas</option>
+              <option value="recibida">Recibidas</option>
+              <option value="en_investigacion">En investigación</option>
+              <option value="resuelta">Resueltas</option>
+              <option value="archivada">Archivadas</option>
+            </select>
+          </div>
+          <div id="lista" class="list-group lista-denuncias"></div>
+        </div>
+      </div>
+
+      <div class="col-md-7 col-lg-8">
+        <div id="vacio" class="tarjeta text-body-secondary">Seleccione una denuncia para ver el detalle.</div>
+        <section id="detalle" class="d-none">
+          <div class="tarjeta mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+              <h2 id="titulo" class="h4 mb-0"></h2>
+              <span id="estado"></span>
+            </div>
+            <p class="text-body-secondary small mb-2"><span id="categoria"></span> · Recibida el <span id="fecha"></span></p>
+            <p id="descripcion" class="descripcion"></p>
+            <p class="small mb-3">Huella: <span id="huella" class="huella"></span></p>
+            <form id="formEstado" class="d-flex flex-wrap gap-2 align-items-center">
+              <label for="nuevoEstado" class="form-label mb-0">Cambiar estado</label>
+              <select id="nuevoEstado" class="form-select form-select-sm w-auto">
+                <option value="recibida">Recibida</option>
+                <option value="en_investigacion">En investigación</option>
+                <option value="resuelta">Resuelta</option>
+                <option value="archivada">Archivada</option>
+              </select>
+              <button id="guardarEstado" class="btn btn-sm btn-primary" type="submit">Guardar</button>
+            </form>
+            <div id="avisoEstado" class="mt-2"></div>
+          </div>
+
+          <div class="tarjeta mb-3">
+            <h3 class="h5">Adjuntos</h3>
+            <ul id="adjuntos" class="list-unstyled mb-0"></ul>
+            <div id="avisoAdjuntos" class="mt-2"></div>
+          </div>
+
+          <div class="tarjeta">
+            <h3 class="h5">Comunicación con el informante</h3>
+            <div id="mensajes" class="mb-3"></div>
+            <form id="formMensaje">
+              <label for="texto" class="form-label visually-hidden">Mensaje</label>
+              <textarea id="texto" class="form-control mb-2" rows="3" maxlength="2000" placeholder="Escriba un mensaje para el informante" required></textarea>
+              <button id="enviarMensaje" class="btn btn-primary" type="submit">Enviar mensaje</button>
+            </form>
+            <div id="avisoMensaje" class="mt-2"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

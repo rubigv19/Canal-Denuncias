@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Acceso gestores · Canal de denuncias</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Canal de denuncias</a>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-6 col-lg-4">
+        <form id="formLogin" class="tarjeta">
+          <h1 class="h4 mb-3">Acceso de gestores</h1>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" class="form-control" autocomplete="username" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input id="password" type="password" class="form-control" autocomplete="current-password" required>
+          </div>
+          <div id="bloqueMfa" class="mb-3 d-none">
+            <label for="codigoMfa" class="form-label">Código de verificación (MFA)</label>
+            <input id="codigoMfa" class="form-control" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code">
+            <div class="form-text">Introduzca el código de 6 cifras de su aplicación de autenticación.</div>
+          </div>
+          <div id="aviso"></div>
+          <button id="entrar" type="submit" class="btn btn-primary w-100">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/acceso.js"></script>
+</body>
+</html>

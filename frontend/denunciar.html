@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Presentar denuncia · Canal de denuncias</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Canal de denuncias</a>
+      <a class="btn btn-outline-light btn-sm" href="seguimiento.html">Consultar denuncia</a>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1 class="h3 mb-3">Presentar una denuncia anónima</h1>
+
+        <form id="formulario" class="tarjeta" novalidate>
+          <div class="mb-3">
+            <label for="categoria" class="form-label">Categoría</label>
+            <select id="categoria" class="form-select" required>
+              <option value="">Cargando categorías...</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input id="titulo" class="form-control" maxlength="150" minlength="5" required>
+          </div>
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción de los hechos</label>
+            <textarea id="descripcion" class="form-control" rows="8" maxlength="5000" minlength="20" required></textarea>
+            <div class="form-text"><span id="contador">0</span> / 5000 caracteres. Evite incluir datos que le identifiquen.</div>
+          </div>
+          <div class="mb-3">
+            <label for="ficheros" class="form-label">Adjuntos (opcional)</label>
+            <input id="ficheros" type="file" class="form-control" accept=".jpg,.jpeg,.png,.pdf" multiple>
+            <div class="form-text">JPG, PNG o PDF, máximo 10 MB cada uno y 5 en total. Se eliminan automáticamente los metadatos (autor, GPS, fechas).</div>
+          </div>
+          <div id="mensajes"></div>
+          <button id="enviar" type="submit" class="btn btn-primary w-100">Enviar denuncia</button>
+        </form>
+
+        <div id="resultado" class="tarjeta d-none">
+          <h2 class="h4 text-success">Denuncia recibida</h2>
+          <p>Este es su <strong>código de seguimiento</strong>. Cópielo y guárdelo en un lugar seguro:
+            <strong>no se puede recuperar</strong> y es la única forma de consultar su denuncia.</p>
+          <div id="codigo" class="codigo-seguimiento mb-3"></div>
+          <button id="copiar" type="button" class="btn btn-outline-secondary btn-sm mb-3">Copiar código</button>
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Fecha de recepción</dt>
+            <dd class="col-sm-8" id="fecha"></dd>
+            <dt class="col-sm-4">Huella del contenido</dt>
+            <dd class="col-sm-8 huella" id="huella"></dd>
+          </dl>
+          <p class="small text-body-secondary">La huella (SHA-256) sirve como acuse de recibo: demuestra qué texto se envió.</p>
+          <div id="estadoAdjuntos"></div>
+          <a class="btn btn-primary" href="seguimiento.html">Ir a consultar mi denuncia</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/denunciar.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+body {
+  background-color: #f5f6f8;
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+.codigo-seguimiento {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  word-break: break-all;
+  background: #fff8e1;
+  border: 1px dashed #c9a227;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+}
+
+.huella {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+
+.mensaje {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  max-width: 85%;
+}
+
+.mensaje-informante {
+  background: #e9ecef;
+}
+
+.mensaje-gestor {
+  background: #dbe9ff;
+  margin-left: auto;
+}
+
+.mensaje-texto {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.descripcion {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lista-denuncias .list-group-item {
+  cursor: pointer;
+}
+
+.lista-denuncias .list-group-item.active .text-body-secondary {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+@media (max-width: 575.98px) {
+  .tarjeta {
+    padding: 1rem;
+  }
+  .mensaje {
+    max-width: 100%;
+  }
+}
